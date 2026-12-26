@@ -12,7 +12,6 @@ public class NameDbUsa {
   private final DataUtil dataUtil;
 
   private final Random random;
-  private static final Random secureRandom = new SecureRandom();
 
   /**
    * Creates an instance of NameDbUsa.
