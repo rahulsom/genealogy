@@ -128,7 +128,7 @@ public class NameDbUsa {
   private Name getNameObject(List<? extends Name> list, double probability) {
     int index =
         Collections.binarySearch(
-            list, new Name(null, probability), locateNameByCumulativeProbability);
+            list, new Name("", probability), locateNameByCumulativeProbability);
     if (index >= 0) {
       return list.get(index);
     } else if (-index > list.size()) {

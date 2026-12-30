@@ -1,4 +1,4 @@
-import org.gradle.kotlin.dsl.delegateClosureOf
+import net.ltgt.gradle.errorprone.errorprone
 
 plugins {
   id("java-library")
@@ -6,6 +6,7 @@ plugins {
   id("com.github.rahulsom.waena.published").version("0.29.0")
   id("com.diffplug.spotless").version("8.12.0")
   id("com.adarshr.test-logger").version("4.0.0")
+  id("net.ltgt.errorprone").version("5.2.0")
 }
 
 repositories {
@@ -16,6 +17,10 @@ group = "com.github.rahulsom"
 description = "Genealogy"
 
 dependencies {
+  api("org.jspecify:jspecify:1.0.1")
+  errorprone("com.google.errorprone:error_prone_core:2.54.0")
+  errorprone("com.uber.nullaway:nullaway:0.14.4")
+
   annotationProcessor("org.projectlombok:lombok:1.18.48")
   compileOnly("org.projectlombok:lombok:1.18.48")
 
@@ -28,6 +33,16 @@ dependencies {
   testImplementation("org.mockito:mockito-core:5.25.0")
   testImplementation("org.mockito:mockito-junit-jupiter:5.25.0")
 }
+
+tasks.withType<JavaCompile>().configureEach {
+  options.errorprone {
+    disableAllChecks = true
+    error("NullAway")
+    option("NullAway:OnlyNullMarked", "true")
+    option("NullAway:JSpecifyMode", "true")
+  }
+}
+
 spotless {
   java {
     importOrder()

@@ -3,6 +3,7 @@ package com.github.rahulsom.genealogy;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
 import lombok.*;
+import org.jspecify.annotations.Nullable;
 
 /** Represents a Lastname */
 @Getter
@@ -46,19 +47,13 @@ public class LastName extends Name {
   public LastName(
       String value,
       Double cumulativeProbability,
-      Double percentWhite,
-      Double percentBlack,
-      Double percentAsianOrPacificIslander,
-      Double percentAlaskanOrNativeAmerican,
-      Double percentMixedRace,
-      Double percentHispanic) {
+      @Nullable Double percentWhite,
+      @Nullable Double percentBlack,
+      @Nullable Double percentAsianOrPacificIslander,
+      @Nullable Double percentAlaskanOrNativeAmerican,
+      @Nullable Double percentMixedRace,
+      @Nullable Double percentHispanic) {
     super(value, cumulativeProbability);
-    this.percentWhite = percentWhite;
-    this.percentBlack = percentBlack;
-    this.percentAsianOrPacificIslander = percentAsianOrPacificIslander;
-    this.percentAlaskanOrNativeAmerican = percentAlaskanOrNativeAmerican;
-    this.percentMixedRace = percentMixedRace;
-    this.percentHispanic = percentHispanic;
     var accountedRace = new AtomicReference<>(0.0d);
     var unaccountedRaces = new AtomicReference<>(0);
     accountForRace(percentWhite, unaccountedRaces, accountedRace);
@@ -68,26 +63,26 @@ public class LastName extends Name {
     accountForRace(percentMixedRace, unaccountedRaces, accountedRace);
     accountForRace(percentHispanic, unaccountedRaces, accountedRace);
 
-    this.percentWhite = updateIfNull(accountedRace, unaccountedRaces, this.percentWhite);
-    this.percentBlack = updateIfNull(accountedRace, unaccountedRaces, this.percentBlack);
+    this.percentWhite = updateIfNull(accountedRace, unaccountedRaces, percentWhite);
+    this.percentBlack = updateIfNull(accountedRace, unaccountedRaces, percentBlack);
     this.percentAsianOrPacificIslander =
-        updateIfNull(accountedRace, unaccountedRaces, this.percentAsianOrPacificIslander);
+        updateIfNull(accountedRace, unaccountedRaces, percentAsianOrPacificIslander);
     this.percentAlaskanOrNativeAmerican =
-        updateIfNull(accountedRace, unaccountedRaces, this.percentAlaskanOrNativeAmerican);
-    this.percentMixedRace = updateIfNull(accountedRace, unaccountedRaces, this.percentMixedRace);
-    this.percentHispanic = updateIfNull(accountedRace, unaccountedRaces, this.percentHispanic);
+        updateIfNull(accountedRace, unaccountedRaces, percentAlaskanOrNativeAmerican);
+    this.percentMixedRace = updateIfNull(accountedRace, unaccountedRaces, percentMixedRace);
+    this.percentHispanic = updateIfNull(accountedRace, unaccountedRaces, percentHispanic);
   }
 
   private Double updateIfNull(
       AtomicReference<Double> accountedRace,
       AtomicReference<Integer> unaccountedRaces,
-      Double percentForRace) {
+      @Nullable Double percentForRace) {
     return Optional.ofNullable(percentForRace)
         .orElseGet(() -> (MAX_PROBABILITY - accountedRace.get()) / unaccountedRaces.get());
   }
 
   private static void accountForRace(
-      Double percentForRace,
+      @Nullable Double percentForRace,
       AtomicReference<Integer> unaccountedRaces,
       AtomicReference<Double> accountedRace) {
     if (percentForRace == null) {

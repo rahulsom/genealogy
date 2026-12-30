@@ -7,6 +7,7 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.Getter;
+import org.jspecify.annotations.Nullable;
 
 /** Singleton that stores data so multiple instances of NameDbUsa can be created. */
 @Getter
@@ -40,7 +41,7 @@ public class DataUtil {
               lastNames.add(
                   new LastName(
                       parts[0],
-                      getDouble(parts[4]),
+                      Double.parseDouble(parts[4]),
                       getDouble(parts[5], 100.0),
                       getDouble(parts[6], 100.0),
                       getDouble(parts[7], 100.0),
@@ -72,12 +73,8 @@ public class DataUtil {
         });
   }
 
-  private static Double getDouble(String string, double divisor) {
+  private static @Nullable Double getDouble(String string, double divisor) {
     return string.matches("[0-9.]+") ? Double.parseDouble(string) / divisor : null;
-  }
-
-  private static Double getDouble(String string) {
-    return getDouble(string, 1.0d);
   }
 
   /** Think of eachLineWithIndex() */
@@ -96,11 +93,10 @@ public class DataUtil {
     if (lastNameStream == null) {
       throw new RuntimeException("Could not find resource " + resourceName);
     }
-    BufferedReader lastNameReader = new BufferedReader(new InputStreamReader(lastNameStream));
-    try {
+    try (var reader = new BufferedReader(new InputStreamReader(lastNameStream))) {
       int index = 0;
-      while (lastNameReader.ready()) {
-        String line = lastNameReader.readLine();
+      String line;
+      while ((line = reader.readLine()) != null) {
         processor.processLine(line, index++);
       }
     } catch (IOException e) {
