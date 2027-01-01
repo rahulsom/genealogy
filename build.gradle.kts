@@ -1,5 +1,12 @@
 import net.ltgt.gradle.errorprone.errorprone
 
+buildscript {
+  configurations.classpath {
+    // Spotless brings in JGit 7, which removed GpgObjectSigner used by Waena's JReleaser.
+    resolutionStrategy.force("org.eclipse.jgit:org.eclipse.jgit:5.13.5.202508271544-r")
+  }
+}
+
 plugins {
   id("java-library")
   id("com.github.rahulsom.waena.root").version("0.29.0")
