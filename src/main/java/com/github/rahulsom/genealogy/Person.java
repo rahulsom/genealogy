@@ -1,6 +1,7 @@
 package com.github.rahulsom.genealogy;
 
 import lombok.Builder;
+import org.checkerframework.dataflow.qual.Pure;
 import org.jspecify.annotations.Nullable;
 
 /**
@@ -15,7 +16,7 @@ import org.jspecify.annotations.Nullable;
  */
 @Builder
 public record Person(
-    @Nullable String firstName,
-    @Nullable String lastName,
-    @Nullable Race race,
-    @Nullable String gender) {}
+    @Pure @Nullable String firstName,
+    @Pure @Nullable String lastName,
+    @Pure @Nullable Race race,
+    @Pure @Nullable String gender) {}

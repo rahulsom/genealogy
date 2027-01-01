@@ -7,6 +7,7 @@ plugins {
   id("com.diffplug.spotless").version("8.12.0")
   id("com.adarshr.test-logger").version("4.0.0")
   id("net.ltgt.errorprone").version("5.2.0")
+  id("org.checkerframework").version("1.0.2")
 }
 
 repositories {
@@ -32,6 +33,18 @@ dependencies {
 
   testImplementation("org.mockito:mockito-core:5.25.0")
   testImplementation("org.mockito:mockito-junit-jupiter:5.25.0")
+}
+
+checkerFramework {
+  version = "4.2.3"
+  checkers =
+    listOf(
+      "org.checkerframework.framework.util.PurityChecker",
+      "org.checkerframework.checker.calledmethods.CalledMethodsChecker",
+      "org.checkerframework.checker.regex.RegexChecker",
+      "org.checkerframework.checker.resourceleak.ResourceLeakChecker",
+    )
+  extraJavacArgs = listOf("-AcheckPurityAnnotations")
 }
 
 tasks.withType<JavaCompile>().configureEach {
