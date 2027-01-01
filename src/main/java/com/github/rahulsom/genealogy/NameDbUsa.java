@@ -5,6 +5,7 @@ import java.util.Collections;
 import java.util.Comparator;
 import java.util.List;
 import java.util.Random;
+import org.checkerframework.dataflow.qual.Pure;
 
 /** Util to generate names based on US Census data */
 public class NameDbUsa {
@@ -151,6 +152,7 @@ public class NameDbUsa {
     return getPerson(random.nextLong());
   }
 
+  @Pure
   private double getDoubleFromLong(long number, long divisor) {
     double remainder = Math.abs((number * 1.0d) / (divisor * 1.0d));
     return remainder - Math.floor(remainder);

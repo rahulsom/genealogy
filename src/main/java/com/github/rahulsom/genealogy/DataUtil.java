@@ -7,6 +7,7 @@ import java.io.InputStreamReader;
 import java.util.ArrayList;
 import java.util.List;
 import lombok.Getter;
+import org.checkerframework.dataflow.qual.SideEffectFree;
 import org.jspecify.annotations.Nullable;
 
 /** Singleton that stores data so multiple instances of NameDbUsa can be created. */
@@ -73,6 +74,7 @@ public class DataUtil {
         });
   }
 
+  @SideEffectFree
   private static @Nullable Double getDouble(String string) {
     return string.matches("[0-9.]+") ? Double.parseDouble(string) : null;
   }

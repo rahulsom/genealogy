@@ -3,6 +3,7 @@ package com.github.rahulsom.genealogy;
 import java.util.Optional;
 import java.util.concurrent.atomic.AtomicReference;
 import lombok.*;
+import org.checkerframework.dataflow.qual.Pure;
 import org.jspecify.annotations.Nullable;
 
 /** Represents a Lastname */
@@ -98,6 +99,7 @@ public class LastName extends Name {
    * @param raceProbability A probability from 0 (inclusive) to 1 (exclusive)
    * @return The race
    */
+  @Pure
   public Race getRace(double raceProbability) {
     double racePercentile = raceProbability * MAX_PERCENT;
     Object[][] data = {
