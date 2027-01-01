@@ -10,25 +10,25 @@ import org.jspecify.annotations.Nullable;
 @ToString(callSuper = true)
 @EqualsAndHashCode(callSuper = true)
 public class LastName extends Name {
-  private static final double MAX_PROBABILITY = 1.0d;
+  private static final double MAX_PERCENT = 100.0d;
 
   /** The percentage of people with this last name who are white. */
-  private Double percentWhite;
+  private final Double percentWhite;
 
   /** The percentage of people with this last name who are black. */
-  private Double percentBlack;
+  private final Double percentBlack;
 
   /** The percentage of people with this last name who are Asian or Pacific Islander. */
-  private Double percentAsianOrPacificIslander;
+  private final Double percentAsianOrPacificIslander;
 
   /** The percentage of people with this last name who are Alaskan or Native American. */
-  private Double percentAlaskanOrNativeAmerican;
+  private final Double percentAlaskanOrNativeAmerican;
 
   /** The percentage of people with this last name who are of mixed race. */
-  private Double percentMixedRace;
+  private final Double percentMixedRace;
 
   /** The percentage of people with this last name who are Hispanic. */
-  private Double percentHispanic;
+  private final Double percentHispanic;
 
   /**
    * Creates a LastName.
@@ -78,7 +78,7 @@ public class LastName extends Name {
       AtomicReference<Integer> unaccountedRaces,
       @Nullable Double percentForRace) {
     return Optional.ofNullable(percentForRace)
-        .orElseGet(() -> (MAX_PROBABILITY - accountedRace.get()) / unaccountedRaces.get());
+        .orElseGet(() -> (MAX_PERCENT - accountedRace.get()) / unaccountedRaces.get());
   }
 
   private static void accountForRace(
@@ -95,10 +95,11 @@ public class LastName extends Name {
   /**
    * Gets a race based on a probability.
    *
-   * @param raceProbability The probability of the race
+   * @param raceProbability A probability from 0 (inclusive) to 1 (exclusive)
    * @return The race
    */
   public Race getRace(double raceProbability) {
+    double racePercentile = raceProbability * MAX_PERCENT;
     Object[][] data = {
       {Race.White, percentWhite},
       {Race.Black, percentBlack},
@@ -108,10 +109,10 @@ public class LastName extends Name {
       {Race.Hispanic, percentHispanic}
     };
 
-    Double cumulative = 0.0d;
+    double cumulative = 0.0d;
     for (Object[] entry : data) {
       cumulative += (Double) entry[1];
-      if (cumulative > raceProbability) {
+      if (cumulative > racePercentile) {
         return (Race) entry[0];
       }
     }

@@ -42,12 +42,12 @@ public class DataUtil {
                   new LastName(
                       parts[0],
                       Double.parseDouble(parts[4]),
-                      getDouble(parts[5], 100.0),
-                      getDouble(parts[6], 100.0),
-                      getDouble(parts[7], 100.0),
-                      getDouble(parts[8], 100.0),
-                      getDouble(parts[9], 100.0),
-                      getDouble(parts[10], 100.0)));
+                      getDouble(parts[5]),
+                      getDouble(parts[6]),
+                      getDouble(parts[7]),
+                      getDouble(parts[8]),
+                      getDouble(parts[9]),
+                      getDouble(parts[10])));
             }
           }
         });
@@ -73,8 +73,8 @@ public class DataUtil {
         });
   }
 
-  private static @Nullable Double getDouble(String string, double divisor) {
-    return string.matches("[0-9.]+") ? Double.parseDouble(string) / divisor : null;
+  private static @Nullable Double getDouble(String string) {
+    return string.matches("[0-9.]+") ? Double.parseDouble(string) : null;
   }
 
   /** Think of eachLineWithIndex() */

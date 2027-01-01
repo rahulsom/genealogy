@@ -112,6 +112,13 @@ class NameDbUsaTest {
   }
 
   @Test
+  void getPersonUsesSurnameRacePercentages() {
+    Person person = nameDbUsa.getPerson(17_067_676_868L);
+    assertThat(person.lastName()).isEqualTo("SMITH");
+    assertThat(person.race()).isEqualTo(Race.Black);
+  }
+
+  @Test
   void getPersonWithNegativeNumber() {
     Person person = nameDbUsa.getPerson(-12_345L);
     assertThat(person.firstName()).isEqualTo("MARY");
