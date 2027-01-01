@@ -116,6 +116,11 @@ class NameDbUsaTest {
     Person person = nameDbUsa.getPerson(17_067_676_868L);
     assertThat(person.lastName()).isEqualTo("SMITH");
     assertThat(person.race()).isEqualTo(Race.Black);
+    assertThat(DataUtil.getInstance().getLastNames())
+        .filteredOn(lastName -> lastName.getValue().equals("SMITH"))
+        .singleElement()
+        .extracting(LastName::getPercentWhite)
+        .isEqualTo(73.35);
   }
 
   @Test
